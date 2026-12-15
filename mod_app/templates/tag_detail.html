@@ -25,7 +25,7 @@
         {% endfor %}
       </section>
     {% endif %} {% if edited_collections %}
-      <h2>Edited Collections</h2>
+      <h2>Edited Collection</h2>
       <section class="scroller">
         {% for ec in edited_collections %}
           <a href="{% url 'ec_detail' pk=ec.pk %}" class="card-wrapper"> {% include "components/card.html" with obj=ec %} </a>
