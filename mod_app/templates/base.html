@@ -57,6 +57,25 @@
     {% block heading %} {% endblock %}
   <!--[if lt IE 7]> <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p> <![endif]-->
     <main>{% block content %} {% endblock %}</main>
+    <button
+      class="feedback-tab"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="feedback-modal"
+    >
+      Feedback
+    </button>
+    <dialog id="feedback-modal" class="feedback-modal" aria-labelledby="feedback-modal-title">
+      <form method="dialog">
+        <button class="feedback-modal__close" aria-label="Close feedback dialog">&times;</button>
+      </form>
+      <h2 id="feedback-modal-title">Feedback</h2>
+      <p>If you'd like to give us any feedback, send us an email at museumofdreamworlducl@gmail.com</p>
+      <a
+        class="btn btn--primary feedback-modal__email"
+        href="mailto:museumofdreamworlducl@gmail.com?subject=Museum%20of%20Dreamworlds%20website%20feedback"
+      >Open mail app</a>
+    </dialog>
   {% comment %} javascript imports {% endcomment %}
     <script src="" async defer></script>
     <script type="module" src="{% static 'js/main.js' %}"></script>

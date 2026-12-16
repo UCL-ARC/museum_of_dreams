@@ -41,6 +41,16 @@ class TestViewResponse(TestCase):
                 response = self.client.get(reverse(view_url))
                 self.assertEqual(response.status_code, 200)
 
+    def test_base_template_includes_feedback_modal(self):
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, 'aria-controls="feedback-modal"')
+        self.assertContains(
+            response,
+            "mailto:museumofdreamworlducl@gmail.com?subject=Museum%20of%20Dreamworlds%20website%20feedback",
+        )
+        self.assertContains(response, "Open mail app")
+
     def test_detail_views_http_response(self):
         for detail_view_url in self.detail_view_urls:
             with self.subTest(view=detail_view_url):
