@@ -6,7 +6,7 @@ from django.db.models.functions import Lower, Trim
 
 from ..utils.extract_citations import update_bibliography
 
-from mod_app.models import Tag, Keyword, Topic, BibliographyItem
+from mod_app.models import Tag, BibliographyItem
 
 
 def display_list(list):
@@ -127,13 +127,7 @@ class Analysis(models.Model):
 
     films = models.ManyToManyField("Film", related_name="analyses", blank=True)
 
-    topics = models.ManyToManyField(Topic, related_name="analysis_topics", blank=True)
-
-    keywords = models.ManyToManyField(
-        Keyword, related_name="analysis_keywords", blank=True
-    )  # currently not used but they keep changing their minds
-
-    genre = models.ManyToManyField(Tag, related_name="analysis_genres", blank=True)
+    topics = models.ManyToManyField(Tag, related_name="analysis_topics", blank=True)
 
     holdings = models.CharField(max_length=400, blank=True, null=True)
 

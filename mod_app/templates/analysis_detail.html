@@ -11,8 +11,8 @@
       </div>
       <div id="analysis__info" class="info">
         <div id="tags">
-          <h4>Keywords</h4>
-          {% for topic in analysis.topics.all %}
+          <h4>Topics</h4>
+          {% for topic in analysis.tags.all %}
             <a href="{% url 'tag_detail' pk=topic.pk %}"><span class="tag">{{topic.name}}</span></a>
           {%empty%}
             <p>N/A</p>

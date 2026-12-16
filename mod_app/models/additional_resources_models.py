@@ -3,7 +3,7 @@ from django.db import models
 
 from ..utils.extract_citations import update_bibliography
 
-from mod_app.models import Topic, BibliographyItem
+from mod_app.models import Tag, BibliographyItem
 
 
 class TeachingResources(models.Model):
@@ -25,9 +25,7 @@ class TeachingResources(models.Model):
 
     films = models.ManyToManyField("Film", related_name="trs", blank=True)
 
-    topics = models.ManyToManyField(
-        Topic, related_name="teaching_resources", blank=True
-    )
+    topics = models.ManyToManyField(Tag, related_name="teaching_resources", blank=True)
 
     bibliography = models.ManyToManyField(
         BibliographyItem,
@@ -69,7 +67,7 @@ class ExhibitionResources(models.Model):
     )
 
     topics = models.ManyToManyField(
-        Topic, related_name="exhibition_resources", blank=True
+        Tag, related_name="exhibition_resources", blank=True
     )
 
     bibliography = models.ManyToManyField(
@@ -96,9 +94,7 @@ class EditedCollection(models.Model):
         "Film", related_name="edited_collections", blank=True
     )
 
-    topics = models.ManyToManyField(
-        Topic, related_name="edited_collections", blank=True
-    )
+    topics = models.ManyToManyField(Tag, related_name="edited_collections", blank=True)
 
     bibliography = models.ManyToManyField(
         BibliographyItem,

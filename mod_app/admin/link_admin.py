@@ -4,7 +4,6 @@ from mod_app.models import (
     Film,
     CardImage,
     Drawing,
-    Keyword,
     OtherLink,
     Postcard,
     Poster,
@@ -16,7 +15,6 @@ from mod_app.models import (
     Source,
     Still,
     Tag,
-    Topic,
     Video,
     Location,
     GoogleCalendarLink,
@@ -172,19 +170,7 @@ class OtherLinkAdmin(PreviewMixin, admin.ModelAdmin):
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
-    search_fields = ["name", "is_genre"]
-
-
-@admin.register(Keyword)
-class KeywordAdmin(admin.ModelAdmin):
     search_fields = ["name"]
-    exclude = ["is_genre"]
-
-
-@admin.register(Topic)
-class TopicAdmin(admin.ModelAdmin):
-    search_fields = ["name"]
-    exclude = ["is_genre"]
 
 
 @admin.register(Location)

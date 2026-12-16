@@ -45,7 +45,7 @@ class AnalysisAdmin(admin.ModelAdmin):
     form = AnalysisAdminForm
     autocomplete_fields = ["films", "teaching_resources", "topics"]
     readonly_fields = ("safe_bib",)
-    exclude = ["bibliography", "keywords", "genre"]
+    exclude = ["bibliography"]
     list_display = [
         "dynamic_title",
         "related_films",
