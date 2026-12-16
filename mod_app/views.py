@@ -19,11 +19,11 @@ from mod_app.models.additional_resources_models import (
 )
 
 # # you may need to comment out the bwlow import when running locally if you get a socket error
-# from museum_of_dreams_project.settings.aws import (
-#     AWS_ACCESS_KEY_ID,
-#     AWS_SECRET_ACCESS_KEY,
-#     AWS_STORAGE_BUCKET_NAME,
-# )
+from museum_of_dreams_project.settings.aws import (
+    AWS_ACCESS_KEY_ID,
+    AWS_SECRET_ACCESS_KEY,
+    AWS_STORAGE_BUCKET_NAME,
+)
 
 from .models import (
     Analysis,
@@ -68,6 +68,15 @@ class FilmListView(ListView):
             return self.paginate_by
         else:
             return None
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        filter_param = self.request.GET.get("filter")
+
+        if filter_param == "video":
+            queryset = queryset.filter(videos__isnull=False).distinct()
+
+        return queryset
 
 
 class FilmDetailView(DetailView):

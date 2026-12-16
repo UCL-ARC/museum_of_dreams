@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 from unittest.mock import MagicMock, patch
 from mod_app.models import Film, Analysis, TeachingResources, Tag, BibliographyItem
+from mod_app.models.baselink_models import Video
 
 
 class TestViewResponse(TestCase):
@@ -45,6 +46,41 @@ class TestViewResponse(TestCase):
             with self.subTest(view=detail_view_url):
                 response = self.client.get(reverse(detail_view_url, args=[1]))
                 self.assertEqual(response.status_code, 200)
+
+    def test_film_filter_is_preserved_across_pages(self):
+        films = [
+            Film.objects.create(title=f"Paginated Film {index}", release_date=2020)
+            for index in range(21)
+        ]
+        for index, film in enumerate(films):
+            Video.objects.create(
+                url=f"https://example.com/video-{index}",
+                description=f"Video {index}",
+                film=film,
+            )
+
+        page_one = self.client.get(reverse("film_list"), {"filter": "video", "page": 1})
+        self.assertEqual(page_one.status_code, 200)
+        self.assertEqual(page_one.context["page_obj"].paginator.count, 21)
+        self.assertContains(page_one, "Show all films")
+        self.assertNotContains(
+            page_one, "Show films available for viewing on this site"
+        )
+        self.assertContains(page_one, "?page=2&amp;filter=video")
+        self.assertContains(page_one, "?filter=video&amp;page=1")
+        self.assertContains(page_one, "?filter=video")
+
+        page_two = self.client.get(reverse("film_list"), {"filter": "video", "page": 2})
+        self.assertEqual(page_two.status_code, 200)
+        self.assertEqual(len(page_two.context["page_obj"].object_list), 1)
+        self.assertContains(page_two, "?page=1&amp;filter=video")
+
+    def test_unfiltered_film_list_shows_video_filter_button_only(self):
+        response = self.client.get(reverse("film_list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Show films available for viewing on this site")
+        self.assertNotContains(response, "Show all films")
 
     @patch("mod_app.views.boto3.Session")
     def test_bucket_items_view_http_response(self, mock_boto_session):
