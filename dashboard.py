@@ -94,8 +94,6 @@ class CustomIndexDashboard(Dashboard):
                             "mod_app.models.baselink_models.Source",
                             "mod_app.models.baselink_models.OtherLink",
                             "mod_app.models.support_models.Tag",
-                            "mod_app.models.support_models.Keyword",
-                            "mod_app.models.support_models.Topic",
                             "mod_app.models.visual_written_influences_model.VisualInfluences",
                             "mod_app.models.visual_written_influences_model.WrittenInfluences",
                             "mod_app.models.support_models.Archive",

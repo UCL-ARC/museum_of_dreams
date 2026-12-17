@@ -7,9 +7,9 @@
     <div class="viewby">
       {% if is_paginated %} Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} {{ model }}s
 
-        <a href="{% url view %}"><button class="btn--link button--toggle-pagination">View All</button></a>
+        <a href="{% url view %}{% if request.GET.filter %}?filter={{ request.GET.filter|urlencode }}{% endif %}"><button class="btn--link button--toggle-pagination">View All</button></a>
       {% else %} {% if not no_pagination_available %}
-        <a href="{% url view %}?page=1"><button class="btn--link button--toggle-pagination">View by page</button></a>
+        <a href="{% url view %}?page=1{% if request.GET.filter %}&amp;filter={{ request.GET.filter|urlencode }}{% endif %}"><button class="btn--link button--toggle-pagination">View by page</button></a>
       {% endif %} {% endif %}
     </div>
   </div>

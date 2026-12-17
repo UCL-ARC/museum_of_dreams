@@ -2,10 +2,13 @@
   {% comment %} tabs the user clicks to navigate {% endcomment %} {% if "introduction to website" not in analysis.title|lower %}
     <div class="tab-selection">
       <button class="tab__link active" type="button" name="content" onclick="openTab(event, '{{ model|escapejs }}__material')"><h3>Content</h3></button>
+      {% if model.films.all %}
 
-      <button class="tab__link" type="button" name="films" onclick="openTab(event, 'films')"><h3>Films</h3></button>
+        <button class="tab__link" type="button" name="films" onclick="openTab(event, 'films')"><h3>Films</h3></button>
+      {% endif %} {% if model.bibliography.all %}
 
-      <button class="tab__link" type="button" name="bibliography" onclick="openTab(event, 'bibliography')"><h3>Bibliography</h3></button>
+        <button class="tab__link" type="button" name="bibliography" onclick="openTab(event, 'bibliography')"><h3>Bibliography</h3></button>
+      {% endif %}
     </div>
   {% endif %} {% comment %} content of those tabs {% endcomment %}
 
@@ -17,9 +20,7 @@
   </dialog>
 
   <div id="{{model}}__material" class="lh-15 tab__content active" name="content">{{ model.material | safe }}</div>
-
   <div id="films" class="tab__content" name="films">{% include "partial/film_card_grid.html" with film_list=model.films.all %}</div>
-
   <div id="bibliography" class="tab__content bibliography-area" name="bibliography">{% include "partial/individual_bib.html" with bib_list=model.bibliography.all %}</div>
 </div>
 

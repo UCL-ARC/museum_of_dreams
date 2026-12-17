@@ -3,11 +3,11 @@
   <div class="tag-list__container">
     <div class="column">
       <h2>Topics</h2>
-      <p>Associated with Analyses</p>
+      <p>Associated with Analyses and Films</p>
       <div>
-        {% for tag in tags %}{% if tag.topic %}
+        {% for tag in tags %}
           <a href="{% url 'tag_detail' pk=tag.pk %}" class="tag tag--list">{{tag}}</a>
-        {% endif %}{% endfor %}
+        {% endfor %}
       </div>
     </div>
   </div>

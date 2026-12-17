@@ -16,8 +16,8 @@
 
       <div id="analysis__info">
         <div id="tags">
-          <h4>Keywords</h4>
-          {% for topic in analysis.topics.all %}
+          <h4>Topics</h4>
+          {% for topic in analysis.tags.all %}
             <span class="tag tag--download">{{topic.name}}</span>
           {% endfor %}
         </div>
