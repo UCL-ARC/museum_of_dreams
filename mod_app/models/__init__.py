@@ -1,7 +1,7 @@
 from .bibliography_model import BibliographyItem
 from .note_and_feedback_models import Feedback, ProjectNote
 from .film_model import Film
-from .support_models import Location, Tag, Keyword, Topic, Archive, GoogleCalendarLink
+from .support_models import Location, Tag, Archive, GoogleCalendarLink
 from .baselink_models import (
     BaseLinkModel,
     FileLink,
@@ -37,7 +37,6 @@ __all__ = [
     "Film",
     "Location",
     "Tag",
-    "Keyword",
     "Script",
     "PressBook",
     "Programme",
@@ -56,7 +55,6 @@ __all__ = [
     "WrittenInfluences",
     "CardImage",
     "PublicVisualInfluence",
-    "Topic",
     "Archive",
     "GoogleCalendarLink",
     "ExhibitionResources",

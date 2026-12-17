@@ -30,18 +30,8 @@ def safe_material(obj):
     return format_html(modified_content)
 
 
-def list_keywords(obj):
-    keywords = obj.keywords.all()
-    return ", ".join(str(kw) for kw in keywords)
-
-
-def list_genres(obj):
-    genres = obj.genre.all()
-    return ", ".join(str(g) for g in genres)
-
-
 def list_topics(obj):
-    topics = obj.topics.all()
+    topics = obj.tags.all()
     return ", ".join(str(t) for t in topics)
 
 

@@ -69,6 +69,15 @@ class FilmListView(ListView):
         else:
             return None
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        filter_param = self.request.GET.get("filter")
+
+        if filter_param == "video":
+            queryset = queryset.filter(videos__isnull=False).distinct()
+
+        return queryset
+
 
 class FilmDetailView(DetailView):
     model = Film
@@ -187,15 +196,16 @@ class TagDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if hasattr(self.object, "topic"):
-            context["analyses"] = self.object.topic.analysis_topics.all()
-            context["teaching_resources"] = self.object.topic.teaching_resources.all()
-            context[
-                "exhibition_resources"
-            ] = self.object.topic.exhibition_resources.all()
-            context["edited_collections"] = self.object.topic.edited_collections.all()
+        print("pre conditional", context)
+        if hasattr(self.object, "topics"):
+            context["analyses"] = self.object.analysis_topics.all()
+            context["teaching_resources"] = self.object.teaching_resources.all()
+            context["exhibition_resources"] = self.object.exhibition_resources.all()
+            context["edited_collections"] = self.object.edited_collections.all()
 
         context["films"] = self.object.films.all()
+
+        print(context)
         return context
 
 

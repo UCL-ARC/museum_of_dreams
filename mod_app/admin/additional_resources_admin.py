@@ -70,23 +70,15 @@ class ExhibitionResourcesAdmin(AnalysisAdmin):
         js = ("admin/js/mentionsPluginConfig.js",)
 
     form = TRAdminForm
-    autocomplete_fields = ["films"]
-    readonly_fields = ("safe_bib",)
-    exclude = ["bibliography", "tags"]
-    filter_horizontal = ("films",)
+    exclude = ["bibliography", "tags", "films"]
+    autocomplete_fields = ["topics"]
 
     list_display = [
         "dynamic_title",
-        "related_films",
         "list_topics_display",
         "safe_material_display",
     ]
     search_fields = ["title", "tags"]
-
-    def safe_bib(self, obj):
-        return safe_bibliography(obj)
-
-    safe_bib.short_description = "Bibliography"
 
     def list_topics_display(self, obj):
         return list_topics(obj)

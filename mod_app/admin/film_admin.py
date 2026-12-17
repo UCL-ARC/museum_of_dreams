@@ -47,8 +47,7 @@ class FilmAdmin(EmailMixin, admin.ModelAdmin):
         }
         js = ("admin/js/mentionsPluginConfig.js",)
 
-    autocomplete_fields = ["genre", "topic", "location"]
-    exclude = ["keyword"]
+    autocomplete_fields = ["topics", "location"]
     search_fields = [
         "bfi_identifier",
         "title",
@@ -151,7 +150,7 @@ class FilmAdmin(EmailMixin, admin.ModelAdmin):
                     ("production_country", "production_company"),
                     "synopsis",
                     ("cast", "crew"),
-                    ("genre", "topic", "bfi_category"),
+                    ("topics", "bfi_category"),
                 ),
             },
         ),

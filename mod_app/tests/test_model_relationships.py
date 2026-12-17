@@ -5,14 +5,12 @@ from mod_app.models import (
     Archive,
     BibliographyItem,
     Film,
-    Keyword,
     OtherLink,
     Source,
     Tag,
     TeachingResources,
     EditedCollection,
     ExhibitionResources,
-    Topic,
     Video,
     VisualInfluences,
 )
@@ -33,10 +31,7 @@ class TestModelRelationships(TestCase):
         )  # test is done on child model object of BaseLinkModel(OtherLink) because BaseLinkModel itself is an abstract class
         cls.source = Source.objects.create(description="Test Source")
 
-        cls.tag = Tag.objects.create(name="Tag1", is_genre=False)
-        cls.keyword = Keyword.objects.create(name="Keyword1", is_genre=False)
-        cls.topic = Topic.objects.create(name="Topic1", is_genre=False)
-        cls.genre = Tag.objects.create(name="Genre1", is_genre=True)
+        cls.tag = Tag.objects.create(name="Tag1")
         cls.bibliography = BibliographyItem.objects.create(
             short_citation="Bib1", full_citation="Bib1 Full Citation"
         )
@@ -44,33 +39,29 @@ class TestModelRelationships(TestCase):
         cls.archive = Archive.objects.create(name="Archive1")
 
         cls.film_relationships = {
-            "keyword": cls.keyword,
-            "topic": cls.topic,
-            "genre": cls.genre,
+            "topics": cls.tag,
             "bibliography": cls.bibliography,
         }
 
         cls.analysis_relationships = {
             "films": cls.film,
-            "topics": cls.topic,
-            "keywords": cls.keyword,
-            "genre": cls.genre,
+            "topics": cls.tag,
             "bibliography": cls.bibliography,
         }
 
         cls.tr_relationships = {
             "clips": cls.clip,
-            "topics": cls.topic,
+            "topics": cls.tag,
             "bibliography": cls.bibliography,
         }
         cls.er_relationships = {
             "films": cls.film,
-            "topics": cls.topic,
+            "topics": cls.tag,
             "bibliography": cls.bibliography,
         }
         cls.ec_relationships = {
             "films": cls.film,
-            "topics": cls.topic,
+            "topics": cls.tag,
             "bibliography": cls.bibliography,
         }
 

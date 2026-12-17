@@ -10,7 +10,7 @@
         {% endfor %}
       </div>
     {% endif %} {% if edited_collections %}
-      <h3>Edited Collections</h3>
+      <h3>Edited Collection</h3>
       <div class="card-grid">
         {% for ec in edited_collections %}
           <a href="{% url 'ec_detail' pk=ec.pk %}" class="card-wrapper"> {% include "components/card.html" with obj=ec %} </a>

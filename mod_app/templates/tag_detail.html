@@ -3,7 +3,14 @@
   <a href="{% url 'tag_list' %}" class="back-to">&larr; Back to all Topics</a>
   <h2 class="tag__name">{{tag.name}}</h2>
   <div class="tag__related__wrapper">
-    {% if analyses %}
+    {% if films %}
+      <h2>Films</h2>
+      <section class="scroller">
+        {% for film in films %}
+          <a href="{% url 'film_detail' pk=film.pk %}" class="card-wrapper"> {% include "components/card.html" with obj=film %} </a>
+        {% endfor %}
+      </section>
+    {% endif%} {% if analyses %}
       <h2>Analyses</h2>
       <section class="scroller">
         {% for analysis in analyses %}
@@ -25,7 +32,7 @@
         {% endfor %}
       </section>
     {% endif %} {% if edited_collections %}
-      <h2>Edited Collections</h2>
+      <h2>Edited Collection</h2>
       <section class="scroller">
         {% for ec in edited_collections %}
           <a href="{% url 'ec_detail' pk=ec.pk %}" class="card-wrapper"> {% include "components/card.html" with obj=ec %} </a>

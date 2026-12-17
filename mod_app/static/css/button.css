@@ -22,3 +22,17 @@
   display: block;
   margin-bottom: 0.5rem;
 }
+
+.btn--filter {
+  background-color: var(--card-bg);
+  color: var(--card-border);
+  font-size: 0.8rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter__wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
