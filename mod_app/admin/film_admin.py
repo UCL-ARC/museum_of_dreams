@@ -48,7 +48,6 @@ class FilmAdmin(EmailMixin, admin.ModelAdmin):
         js = ("admin/js/mentionsPluginConfig.js",)
 
     autocomplete_fields = ["topics", "location"]
-    exclude = ["keyword"]
     search_fields = [
         "bfi_identifier",
         "title",

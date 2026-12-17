@@ -19,11 +19,11 @@ from mod_app.models.additional_resources_models import (
 )
 
 # # you may need to comment out the bwlow import when running locally if you get a socket error
-from museum_of_dreams_project.settings.aws import (
-    AWS_ACCESS_KEY_ID,
-    AWS_SECRET_ACCESS_KEY,
-    AWS_STORAGE_BUCKET_NAME,
-)
+# from museum_of_dreams_project.settings.aws import (
+#     AWS_ACCESS_KEY_ID,
+#     AWS_SECRET_ACCESS_KEY,
+#     AWS_STORAGE_BUCKET_NAME,
+# )
 
 from .models import (
     Analysis,
@@ -196,15 +196,16 @@ class TagDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if hasattr(self.object, "topic"):
-            context["analyses"] = self.object.topic.analysis_topics.all()
-            context["teaching_resources"] = self.object.topic.teaching_resources.all()
-            context[
-                "exhibition_resources"
-            ] = self.object.topic.exhibition_resources.all()
-            context["edited_collections"] = self.object.topic.edited_collections.all()
+        print("pre conditional", context)
+        if hasattr(self.object, "topics"):
+            context["analyses"] = self.object.analysis_topics.all()
+            context["teaching_resources"] = self.object.teaching_resources.all()
+            context["exhibition_resources"] = self.object.exhibition_resources.all()
+            context["edited_collections"] = self.object.edited_collections.all()
 
         context["films"] = self.object.films.all()
+
+        print(context)
         return context
 
 
