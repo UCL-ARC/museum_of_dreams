@@ -89,6 +89,11 @@ docker compose build
 ```
 docker compose up -d
 ```
+If there are migrations to apply, you can do that with
+```
+docker exec museum_of_dreams-django-1 python manage.py showmigrations
+docker exec museum_of_dreams-django-1 python manage.py migrate
+```
 
 ---
 
