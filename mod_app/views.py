@@ -196,11 +196,10 @@ class TagDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if hasattr(self.object, "topics"):
-            context["analyses"] = self.object.analysis_topics.all()
-            context["teaching_resources"] = self.object.teaching_resources.all()
-            context["exhibition_resources"] = self.object.exhibition_resources.all()
-            context["edited_collections"] = self.object.edited_collections.all()
+        context["analyses"] = self.object.analysis_topics.all()
+        context["teaching_resources"] = self.object.teaching_resources.all()
+        context["exhibition_resources"] = self.object.exhibition_resources.all()
+        context["edited_collections"] = self.object.edited_collections.all()
 
         context["films"] = self.object.films.all()
 
