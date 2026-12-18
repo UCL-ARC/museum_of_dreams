@@ -34,7 +34,7 @@ class TeachingResourcesAdmin(AnalysisAdmin):
     inlines = [TRAnalysisInline]
     autocomplete_fields = ["films", "clips"]
     readonly_fields = ("safe_bib",)
-    exclude = ["bibliography", "tags"]
+    exclude = ["bibliography"]
     filter_horizontal = ("films",)
 
     list_display = [
@@ -70,7 +70,7 @@ class ExhibitionResourcesAdmin(AnalysisAdmin):
         js = ("admin/js/mentionsPluginConfig.js",)
 
     form = TRAdminForm
-    exclude = ["bibliography", "tags", "films"]
+    exclude = ["bibliography", "films"]
     autocomplete_fields = ["topics"]
 
     list_display = [
@@ -78,7 +78,7 @@ class ExhibitionResourcesAdmin(AnalysisAdmin):
         "list_topics_display",
         "safe_material_display",
     ]
-    search_fields = ["title", "tags"]
+    search_fields = ["title", "topics"]
 
     def list_topics_display(self, obj):
         return list_topics(obj)
@@ -102,7 +102,7 @@ class EditedCollectionAdmin(AnalysisAdmin):
     form = TRAdminForm
     autocomplete_fields = ["films"]
     readonly_fields = ("safe_bib",)
-    exclude = ["bibliography", "tags"]
+    exclude = ["bibliography"]
     filter_horizontal = ("films",)
 
     list_display = [
@@ -111,7 +111,7 @@ class EditedCollectionAdmin(AnalysisAdmin):
         "list_topics_display",
         "safe_material_display",
     ]
-    search_fields = ["title", "tags"]
+    search_fields = ["title", "topics"]
 
     def safe_bib(self, obj):
         return safe_bibliography(obj)
