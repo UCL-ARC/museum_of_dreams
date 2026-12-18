@@ -31,7 +31,7 @@ def safe_material(obj):
 
 
 def list_topics(obj):
-    topics = obj.tags.all()
+    topics = obj.topics.all()
     return ", ".join(str(t) for t in topics)
 
 
